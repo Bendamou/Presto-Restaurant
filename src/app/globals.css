@@ -1,26 +1,128 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-sans: var(--font-poppins);
+  --font-display: var(--font-bebas-neue);
+  --font-ticker: var(--font-permanent-marker);
+}
+/* Animation de rebond du panier (Syntaxe Tailwind v4) */
+@utility animate-cart-bounce {
+  animation: cart-bounce 0.6s ease;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes cart-bounce {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  30% {
+    transform: translateY(-8px) scale(1.2);
+  }
+  60% {
+    transform: translateY(0) scale(0.94);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+
+/* Animation pour le ruban défilant des plats populaires */
+@utility animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+@utility animate-promo-ticker {
+  animation: marquee 24s linear infinite;
+}
+
+@utility animate-order-ticker {
+  animation: marquee 22s linear infinite;
+}
+
+@utility animate-craft-detail {
+  animation: craft-detail-float 4s ease-in-out infinite;
+}
+
+@utility animate-hero-intro {
+  animation: hero-intro 0.7s ease-out both;
+}
+
+@utility animate-pizza-enter {
+  animation: pizza-enter 0.5s ease-out both;
+}
+
+@utility animate-review-enter {
+  animation: review-enter 0.35s ease-out both;
+}
+
+@keyframes hero-intro {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pizza-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes review-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes craft-detail-float {
+  0%,
+  100% {
+    transform: translateY(-4px);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-promo-ticker,
+  .animate-order-ticker,
+  .animate-craft-detail,
+  .animate-hero-intro,
+  .animate-pizza-enter,
+  .animate-review-enter {
+    animation: none;
+  }
+}
+
+/* Cache la barre de défilement (Méthode CSS classique supportée partout) */
+.scrollbar-hide {
+  -ms-overflow-style: none; /* Pour IE et Edge */
+  scrollbar-width: none; /* Pour Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none; /* Pour Chrome, Safari et Opera */
 }

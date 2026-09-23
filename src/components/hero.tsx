@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { ArrowRight } from "lucide-react";
 import { PromoTicker } from "@/components/promo-ticker";
 
@@ -14,6 +14,8 @@ const pizzaImages = [
   { src: "/images/pizza6.webp", alt: "Pizza Royale artisanale olives et jambon - Presto Berkane" },
 ];
 
+const pizzaImageSizes = "(max-width: 639px) 140px, (max-width: 767px) 200px, 220px";
+
 export function Hero() {
   const [startIndex, setStartIndex] = useState(0);
   const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
@@ -25,11 +27,61 @@ export function Hero() {
 
     if (reducedMotion) return;
 
-    const timer = setInterval(() => {
-      setStartIndex((prevIndex) => (prevIndex + 3) % pizzaImages.length);
-    }, 4000);
+    let timer: ReturnType<typeof setInterval> | undefined;
+    let firstRotation: ReturnType<typeof setTimeout> | undefined;
+    let warmupTimer: ReturnType<typeof setTimeout> | undefined;
+    const warmedImages: HTMLImageElement[] = [];
 
-    return () => clearInterval(timer);
+    const startRotation = () => {
+      if (firstRotation || timer) return;
+      firstRotation = setTimeout(() => {
+        setStartIndex((prevIndex) => (prevIndex + 3) % pizzaImages.length);
+        timer = setInterval(() => {
+          setStartIndex((prevIndex) => (prevIndex + 3) % pizzaImages.length);
+        }, 4000);
+      }, 4000);
+    };
+
+    // Sur mobile, une rotation automatique pendant le chargement créait
+    // une nouvelle image LCP, absente du HTML initial.
+    if (window.matchMedia("(max-width: 767px)").matches) {
+      window.addEventListener("pointerdown", startRotation, { once: true });
+      window.addEventListener("keydown", startRotation, { once: true });
+    } else {
+      startRotation();
+    }
+
+    const warmNextImages = () => {
+      warmupTimer = setTimeout(() => {
+        pizzaImages.slice(3).forEach((pizza) => {
+          const { props } = getImageProps({
+            src: pizza.src,
+            alt: pizza.alt,
+            width: 400,
+            height: 400,
+            sizes: pizzaImageSizes,
+          });
+          const image = new window.Image();
+          image.fetchPriority = "low";
+          image.sizes = props.sizes ?? "";
+          image.srcset = props.srcSet ?? "";
+          image.src = props.src;
+          warmedImages.push(image);
+        });
+      }, 1500);
+    };
+
+    if (document.readyState === "complete") warmNextImages();
+    else window.addEventListener("load", warmNextImages, { once: true });
+
+    return () => {
+      window.removeEventListener("pointerdown", startRotation);
+      window.removeEventListener("keydown", startRotation);
+      window.removeEventListener("load", warmNextImages);
+      if (firstRotation) clearTimeout(firstRotation);
+      if (timer) clearInterval(timer);
+      if (warmupTimer) clearTimeout(warmupTimer);
+    };
   }, []);
 
   useEffect(() => {
@@ -87,7 +139,7 @@ export function Hero() {
           src="/images/hero-poster.webp"
           alt="Pizza au feu de bois chez Presto Pizza à Berkane"
           fill
-          preload
+          loading="eager"
           sizes="100vw"
           className="object-cover object-center opacity-40 scale-105 transition-transform duration-1000"
         />
@@ -102,7 +154,6 @@ export function Hero() {
           preload="none"
           disablePictureInPicture
           aria-hidden="true"
-          poster="/images/hero-poster.webp"
           className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-center opacity-70 mix-blend-screen"
         >
           <source src="/videos/hero-bg-mobile.mp4" media="(max-width: 767px)" type="video/mp4" />
@@ -178,7 +229,9 @@ export function Hero() {
                         alt={pizza.alt}
                         width={400}
                         height={400}
-                        sizes="(max-width: 639px) 140px, (max-width: 767px) 200px, 220px"
+                        sizes={pizzaImageSizes}
+                        loading="eager"
+                        fetchPriority={startIndex === 0 && index === 1 ? "high" : undefined}
                         className="h-full w-full object-contain drop-shadow-[0_15px_25px_rgba(0,0,0,0.6)] sm:drop-shadow-[0_20px_40px_rgba(0,0,0,0.7)] transition-transform duration-500 group-hover:rotate-6"
                       />
                     </div>

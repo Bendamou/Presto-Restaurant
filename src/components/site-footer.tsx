@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { MapPin, Phone, Sparkles, ArrowUpRight, Clock3, Star } from "lucide-react";
+import { MapPin, Phone, ArrowUpRight, Clock3 } from "lucide-react";
 import { SOCIAL_LINKS } from "@/lib/site";
 
 export function SiteFooter() {
@@ -62,16 +62,15 @@ export function SiteFooter() {
 
             {/* Réseaux sociaux */}
             <div className="flex items-center gap-3">
-              {/* Remplacé bg-zinc-800/50 par bg-white/5, text-zinc-400 par text-stone-400 et hover:text-zinc-950 par hover:text-black */}
               <a
                 href={SOCIAL_LINKS.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Rejoignez-nous sur Facebook"
-                className="group grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-black/10 text-stone-300 transition-all duration-300 hover:border-amber-500/60 hover:bg-amber-500 hover:text-black hover:shadow-lg hover:shadow-amber-500/30 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                className="group grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-black/10 text-[#1877f2] transition-all duration-300 hover:border-[#1877f2] hover:bg-[#1877f2] hover:text-white hover:shadow-lg hover:shadow-[#1877f2]/25 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1877f2]"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 transition-transform duration-300 group-hover:scale-110">
-                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5 transition-transform duration-300 group-hover:scale-110" aria-hidden="true">
+                  <path d="M14.5 3C11.5 3 10 4.8 10 7.4V9H7v3.5h3V21h3.7v-8.5h2.7l.5-3.5h-3.2V7.7c0-.9.3-1.2 1.2-1.2h2V3.2c-.5-.1-1.3-.2-2.4-.2Z" />
                 </svg>
               </a>
               <a
@@ -79,12 +78,26 @@ export function SiteFooter() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Suivez-nous sur Instagram"
-                className="group grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-black/10 text-stone-300 transition-all duration-300 hover:border-amber-500/60 hover:bg-amber-500 hover:text-black hover:shadow-lg hover:shadow-amber-500/30 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                className="group grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-black/10 transition-all duration-300 hover:border-[#dd2a7b]/70 hover:bg-[#dd2a7b]/10 hover:shadow-lg hover:shadow-[#833ab4]/25 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#dd2a7b]"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 transition-transform duration-300 group-hover:scale-110">
-                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+                <span className="grid h-6 w-6 place-items-center rounded-[7px] bg-gradient-to-br from-[#f58529] via-[#dd2a7b] to-[#8134af] text-white transition-transform duration-300 group-hover:scale-110">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none" />
+                  </svg>
+                </span>
+              </a>
+              <a
+                href={SOCIAL_LINKS.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Contacter Presto Pizza Berkane sur WhatsApp"
+                className="group grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-black/10 text-[#25d366] transition-all duration-300 hover:border-[#25d366] hover:bg-[#25d366] hover:text-[#052e16] hover:shadow-lg hover:shadow-[#25d366]/25 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25d366]"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 transition-transform duration-300 group-hover:scale-110" aria-hidden="true">
+                  <path d="M20.5 11.6a8.5 8.5 0 0 1-12.7 7.3L3 20l1.2-4.6a8.5 8.5 0 1 1 16.3-3.8Z" />
+                  <path d="M8.4 7.8c.2-.3.4-.4.7-.4h.5c.3 0 .4.1.5.4l.9 1.8c.1.2.1.4-.1.6l-.7.8a7.5 7.5 0 0 0 2.8 2.8l.8-.7c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.5v.5c0 .3-.1.5-.4.7-.5.3-1 .4-1.6.3a8.6 8.6 0 0 1-6.5-6.5c-.1-.6 0-1.1.3-1.6Z" fill="currentColor" stroke="none" />
                 </svg>
               </a>
               <a
@@ -92,9 +105,28 @@ export function SiteFooter() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Consulter Presto Pizza Berkane sur TripAdvisor"
+                className="group grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-black/10 text-[#34e0a1] transition-all duration-300 hover:border-amber-500/60 hover:bg-amber-500 hover:text-black hover:shadow-lg hover:shadow-amber-500/30 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 transition-transform duration-300 group-hover:scale-110" aria-hidden="true">
+                  <path d="M2 10.5 7 9a17 17 0 0 1 18 0l5 1.5-3.3 3" />
+                  <circle cx="9.5" cy="18" r="6.5" />
+                  <circle cx="22.5" cy="18" r="6.5" />
+                  <circle cx="9.5" cy="18" r="2" fill="currentColor" stroke="none" />
+                  <circle cx="22.5" cy="18" r="2" fill="currentColor" stroke="none" />
+                  <path d="m15 16 1 2 1-2" />
+                </svg>
+              </a>
+              <a
+                href={SOCIAL_LINKS.restaurantGuru}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Consulter Presto Pizza Berkane sur Restaurant Guru"
                 className="group grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-black/10 text-stone-300 transition-all duration-300 hover:border-amber-500/60 hover:bg-amber-500 hover:text-black hover:shadow-lg hover:shadow-amber-500/30 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
               >
-                <Star className="h-5 w-5 transition-transform duration-300 group-hover:scale-110" />
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" className="h-6 w-6 transition-transform duration-300 group-hover:scale-110" aria-hidden="true">
+                  <path d="M4 3v9m3-9v9m3-9v9M4 12c0 2.2 1.3 3.8 3 4v13" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="m21 3 3.4 6.9 7.6 1.1-5.5 5.4 1.3 7.6-6.8-3.6-6.8 3.6 1.3-7.6-5.5-5.4 7.6-1.1L21 3Z" fill="#dc2626" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+                </svg>
               </a>
             </div>
           </div>
@@ -197,9 +229,16 @@ export function SiteFooter() {
         {/* Barre inférieure : Copyright & Mentions */}
         <div className="flex flex-col items-center justify-between gap-4 py-8 text-xs text-stone-500 sm:text-sm md:flex-row">
           <span>© {year} Presto Berkane — Tous droits réservés.</span>
-          <span className="inline-flex items-center gap-1.5">
-            <Sparkles className="h-3.5 w-3.5 text-amber-500" aria-hidden="true" />
-            Fait avec passion à Berkane, Maroc
+          <span>
+            Site réalisé par{" "}
+            <a
+              href="https://www.instagram.com/amai__group/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-stone-300 underline decoration-amber-500/50 underline-offset-4 transition-colors hover:text-amber-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+            >
+              AMAI
+            </a>
           </span>
         </div>
       </div>

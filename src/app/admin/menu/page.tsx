@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { createClient } from "@/lib/supabase/client";
+import { requestPublication } from "@/lib/admin-publication";
 import { DEFAULT_DISH_IMAGE, getDishImageUrl } from "@/lib/dish-image";
 import { Plus, Edit, Trash2, Eye, EyeOff, Flame, Loader2, X, Save } from "lucide-react";
 import type { Category, MenuItem, ItemVariant } from "@/types/supabase";
@@ -12,6 +13,16 @@ export default function AdminMenuPage() {
   const [items, setItems] = useState<MenuItem[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
+  const [notice, setNotice] = useState<{ type: "success" | "error"; text: string } | null>(null);
+
+  const publish = async () => {
+    try {
+      await requestPublication();
+      setNotice({ type: "success", text: "Modification enregistrée. Publication du site lancée ; elle sera visible dans quelques minutes." });
+    } catch (error) {
+      setNotice({ type: "error", text: `Modification enregistrée, mais publication non lancée : ${error instanceof Error ? error.message : "erreur inconnue"}` });
+    }
+  };
 
   // --- ÉTATS POUR LE FORMULAIRE MODAL ---
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -41,21 +52,39 @@ export default function AdminMenuPage() {
 
   const toggleAvailability = async (id: string, currentStatus: boolean) => {
     setItems((prev) => prev.map((item) => (item.id === id ? { ...item, is_available: !currentStatus } : item)));
-    await supabase.from("menu_items").update({ is_available: !currentStatus }).eq("id", id);
+    const { error } = await supabase.from("menu_items").update({ is_available: !currentStatus }).eq("id", id);
+    if (error) {
+      setItems((prev) => prev.map((item) => (item.id === id ? { ...item, is_available: currentStatus } : item)));
+      setNotice({ type: "error", text: "Impossible de modifier la disponibilité du plat." });
+      return;
+    }
+    await publish();
   };
 
   const toggleFeatured = async (id: string, currentStatus: boolean) => {
     setItems((prev) => prev.map((item) => (item.id === id ? { ...item, is_featured: !currentStatus } : item)));
-    await supabase.from("menu_items").update({ is_featured: !currentStatus }).eq("id", id);
+    const { error } = await supabase.from("menu_items").update({ is_featured: !currentStatus }).eq("id", id);
+    if (error) {
+      setItems((prev) => prev.map((item) => (item.id === id ? { ...item, is_featured: currentStatus } : item)));
+      setNotice({ type: "error", text: "Impossible de modifier le ruban du plat." });
+      return;
+    }
+    await publish();
   };
 
   const deleteItem = async (id: string) => {
     if (!window.confirm("Êtes-vous sûr de vouloir supprimer ce plat définitivement ?")) return;
+    const { error } = await supabase.from("menu_items").delete().eq("id", id);
+    if (error) {
+      setNotice({ type: "error", text: "Impossible de supprimer le plat." });
+      return;
+    }
     setItems((prev) => prev.filter((item) => item.id !== id));
-    await supabase.from("menu_items").delete().eq("id", id);
+    await publish();
   };
 
   const openNewForm = () => {
+    setNotice(null);
     setEditingItem(null);
     setFormData({
       title: "",
@@ -68,6 +97,7 @@ export default function AdminMenuPage() {
   };
 
   const openEditForm = (item: MenuItem) => {
+    setNotice(null);
     setEditingItem(item);
     setFormData({
       title: item.title,
@@ -81,6 +111,7 @@ export default function AdminMenuPage() {
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
+    setNotice(null);
     setIsSaving(true);
 
     const payload = {
@@ -92,16 +123,24 @@ export default function AdminMenuPage() {
       ...(editingItem ? {} : { is_available: true, is_featured: false, display_order: 99 }), 
     };
 
+    let saveError = false;
     if (editingItem) {
       const { data, error } = await supabase.from("menu_items").update(payload).eq("id", editingItem.id).select().single();
       if (!error && data) setItems((prev) => prev.map((item) => (item.id === data.id ? data : item)));
+      else saveError = true;
     } else {
       const { data, error } = await supabase.from("menu_items").insert([payload]).select().single();
       if (!error && data) setItems((prev) => [...prev, data]);
+      else saveError = true;
     }
 
     setIsSaving(false);
+    if (saveError) {
+      setNotice({ type: "error", text: "Impossible d’enregistrer le plat. Vérifiez les champs et réessayez." });
+      return;
+    }
     setIsModalOpen(false);
+    await publish();
   };
 
   const addVariant = () => setFormData((prev) => ({ ...prev, variants: [...prev.variants, { label: "", price: 0 }] }));
@@ -133,6 +172,12 @@ export default function AdminMenuPage() {
           <Plus className="h-5 w-5" /> NOUVEAU PLAT
         </button>
       </div>
+
+      {notice && (
+        <div role="status" className={`mx-auto mt-6 max-w-6xl rounded-xl border p-4 text-sm ${notice.type === "success" ? "border-green-500/30 bg-green-500/10 text-green-300" : "border-red-500/30 bg-red-500/10 text-red-300"}`}>
+          {notice.text}
+        </div>
+      )}
 
       <div className="mx-auto mt-10 max-w-6xl space-y-12">
         {categories.map((category) => {
@@ -214,6 +259,7 @@ export default function AdminMenuPage() {
             </div>
 
             <form onSubmit={handleSave} className="p-6 space-y-6">
+              {notice?.type === "error" && <p role="alert" className="rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-300">{notice.text}</p>}
               <div className="space-y-4">
                 
                 <div className="grid gap-4 sm:grid-cols-2">

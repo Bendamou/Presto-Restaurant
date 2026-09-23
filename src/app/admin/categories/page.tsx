@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { requestPublication } from "@/lib/admin-publication";
 import { Plus, Edit, Trash2, Loader2, X, Save, Layers } from "lucide-react";
 import type { Category } from "@/types/supabase";
 
@@ -9,6 +10,16 @@ export default function AdminCategoriesPage() {
   const supabase = createClient();
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
+  const [notice, setNotice] = useState<{ type: "success" | "error"; text: string } | null>(null);
+
+  const publish = async () => {
+    try {
+      await requestPublication();
+      setNotice({ type: "success", text: "Modification enregistrée. Publication du site lancée ; elle sera visible dans quelques minutes." });
+    } catch (error) {
+      setNotice({ type: "error", text: `Modification enregistrée, mais publication non lancée : ${error instanceof Error ? error.message : "erreur inconnue"}` });
+    }
+  };
 
   // --- ÉTATS POUR LE FORMULAIRE MODAL ---
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -50,6 +61,7 @@ export default function AdminCategoriesPage() {
 
   // 3. Ouverture du Formulaire (Création)
   const openNewForm = () => {
+    setNotice(null);
     setEditingCategory(null);
     setFormData({
       name: "",
@@ -61,6 +73,7 @@ export default function AdminCategoriesPage() {
 
   // 4. Ouverture du Formulaire (Modification)
   const openEditForm = (cat: Category) => {
+    setNotice(null);
     setEditingCategory(cat);
     setFormData({
       name: cat.name,
@@ -73,6 +86,7 @@ export default function AdminCategoriesPage() {
   // 5. Sauvegarde (Insert ou Update)
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
+    setNotice(null);
     setIsSaving(true);
 
     const payload = {
@@ -81,6 +95,7 @@ export default function AdminCategoriesPage() {
       display_order: Number(formData.display_order),
     };
 
+    let saveError = false;
     if (editingCategory) {
       // Modification
       const { data, error } = await supabase
@@ -94,7 +109,7 @@ export default function AdminCategoriesPage() {
         setCategories((prev) =>
           prev.map((c) => (c.id === data.id ? data : c)).sort((a, b) => a.display_order - b.display_order)
         );
-      }
+      } else saveError = true;
     } else {
       // Création
       const { data, error } = await supabase
@@ -105,11 +120,16 @@ export default function AdminCategoriesPage() {
 
       if (!error && data) {
         setCategories((prev) => [...prev, data].sort((a, b) => a.display_order - b.display_order));
-      }
+      } else saveError = true;
     }
 
     setIsSaving(false);
+    if (saveError) {
+      setNotice({ type: "error", text: "Impossible d’enregistrer la catégorie. Vérifiez les champs et réessayez." });
+      return;
+    }
     setIsModalOpen(false);
+    await publish();
   };
 
   // 6. Suppression d'une catégorie
@@ -118,8 +138,13 @@ export default function AdminCategoriesPage() {
       return;
     }
 
+    const { error } = await supabase.from("categories").delete().eq("id", id);
+    if (error) {
+      setNotice({ type: "error", text: "Impossible de supprimer la catégorie." });
+      return;
+    }
     setCategories((prev) => prev.filter((c) => c.id !== id));
-    await supabase.from("categories").delete().eq("id", id);
+    await publish();
   };
 
   if (loading) {
@@ -150,6 +175,12 @@ export default function AdminCategoriesPage() {
           <Plus className="h-5 w-5" /> NOUVELLE CATÉGORIE
         </button>
       </div>
+
+      {notice && (
+        <div role="status" className={`mx-auto mt-6 max-w-4xl rounded-xl border p-4 text-sm ${notice.type === "success" ? "border-green-500/30 bg-green-500/10 text-green-300" : "border-red-500/30 bg-red-500/10 text-red-300"}`}>
+          {notice.text}
+        </div>
+      )}
 
       {/* Liste des Catégories (Tableau / Liste épurée) */}
       <div className="mx-auto mt-10 max-w-4xl space-y-4">
@@ -216,6 +247,7 @@ export default function AdminCategoriesPage() {
             </div>
 
             <form onSubmit={handleSave} className="p-6 space-y-5">
+              {notice?.type === "error" && <p role="alert" className="rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-300">{notice.text}</p>}
               <div>
                 <label className="mb-1 block text-xs font-bold uppercase tracking-wider text-stone-400">
                   Nom de la catégorie <span className="text-amber-500">*</span>

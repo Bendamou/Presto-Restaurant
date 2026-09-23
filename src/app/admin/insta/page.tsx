@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { requestPublication } from "@/lib/admin-publication";
 import { 
   Loader2, CheckCircle2, Save, Video, Link as LinkIcon, 
   AlertCircle, Trash2, Plus, ListOrdered 
@@ -24,6 +25,15 @@ export default function AdminInstaPage() {
   const [saving, setSaving] = useState(false);
   const [isAdding, setIsAdding] = useState(false);
   const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
+
+  const publish = async () => {
+    try {
+      await requestPublication();
+      showMessage("success", "Modification enregistrée. Publication du site lancée ; elle sera visible dans quelques minutes.");
+    } catch (error) {
+      showMessage("error", `Modification enregistrée, mais publication non lancée : ${error instanceof Error ? error.message : "erreur inconnue"}`);
+    }
+  };
 
   // État pour la nouvelle vidéo à ajouter
   const [newReel, setNewReel] = useState({
@@ -81,7 +91,7 @@ export default function AdminInstaPage() {
       setReels(updatedReels);
       
       setNewReel({ video_url: "", instagram_link: "", display_order: updatedReels.length + 1 });
-      showMessage("success", "Vidéo ajoutée avec succès !");
+      await publish();
     }
     setIsAdding(false);
   };
@@ -96,7 +106,7 @@ export default function AdminInstaPage() {
       showMessage("error", "Erreur lors de la suppression.");
     } else {
       setReels(reels.filter(r => r.id !== id));
-      showMessage("success", "Vidéo supprimée !");
+      await publish();
     }
   };
 
@@ -115,7 +125,7 @@ export default function AdminInstaPage() {
       showMessage("error", "Erreur lors de la sauvegarde.");
     } else {
       setReels([...reels].sort((a, b) => a.display_order - b.display_order));
-      showMessage("success", "Toutes les modifications ont été enregistrées !");
+      await publish();
     }
     setSaving(false);
   };

@@ -10,9 +10,9 @@ export default async function Home() {
 
   // TECHNIQUE D'EXPERT : Promise.all pour tout télécharger en parallèle à la compilation
   const [
-    { data: categories },
-    { data: menuItems },
-    { data: reels }
+    { data: categories, error: categoriesError },
+    { data: menuItems, error: menuItemsError },
+    { data: reels, error: reelsError }
   ] = await Promise.all([
     // 1. Requête pour les catégories
     supabase.from("categories").select("*").order("display_order", { ascending: true }),
@@ -23,6 +23,11 @@ export default async function Home() {
     // 3. Requête pour les vidéos Instagram
     supabase.from("instagram_reels").select("*").order("display_order", { ascending: true })
   ]);
+
+  // Keep the previous deployment live if Supabase is unavailable during a build.
+  if (categoriesError || menuItemsError || reelsError) {
+    throw new Error("Impossible de charger les données Supabase pour publier la page d'accueil.");
+  }
 
   return (
     <>

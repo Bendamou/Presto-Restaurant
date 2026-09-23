@@ -5,7 +5,7 @@ import { Flame, Sparkles } from "lucide-react";
 
 // 1. Variable globale pour la vidéo Cloudinary (optimisée)
 // J'ai mis l'une de vos vidéos de préparation au feu de bois comme exemple.
-const CLOUDINARY_VIDEO_URL = "https://res.cloudinary.com/kfmdkz3b/video/upload/f_auto,q_auto/v1786989855/pizza-oven.mp4";
+const CLOUDINARY_VIDEO_URL = "https://res.cloudinary.com/kfmdkz3b/video/upload/f_auto/q_auto/v1786989855/pizza-oven.mp4";
 
 export function VideoSection() {
   const videoRef = useRef<HTMLVideoElement>(null);

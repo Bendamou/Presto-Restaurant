@@ -8,8 +8,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 1,
       images: [
-        `${SITE_URL}/images/hero-poster.webp`,
-        `${SITE_URL}/images/presto-savoir-faire.webp`,
+        `${SITE_URL}/images/pizza-blanche-fromage-fondu-feu-de-bois.webp`,
+        `${SITE_URL}/images/double-burger-poulet-pain-maison-presto.webp`,
         `${SITE_URL}/logo.webp`,
       ],
     },

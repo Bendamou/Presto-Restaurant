@@ -54,7 +54,7 @@ function OptimizedInstaCard({ reel }: { reel: InstagramReel }) {
       href={reel.instagram_link}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Voir ce Reel de Presto Pizza Berkane sur Instagram"
+      aria-label="Voir ce Reel de Presto Berkane sur Instagram"
       className="group relative block aspect-[9/16] overflow-hidden rounded-3xl border border-white/10 bg-[#171513] shadow-xl transition-all duration-500 hover:-translate-y-2 hover:border-[#d62976]/70 hover:shadow-2xl hover:shadow-[#833ab4]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d62976]"
     >
       <video

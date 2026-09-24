@@ -32,13 +32,13 @@ const permanentMarker = Permanent_Marker({
 // Configuration SEO globale et native
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  applicationName: "Presto Pizza Berkane",
+  applicationName: "Presto Berkane",
   title: {
-    default: "Presto Pizza Berkane | Pizza au Feu de Bois & Livraison",
-    template: "%s | Presto Pizza Berkane",
+    default: "Presto Berkane | Pizza au Feu de Bois & Livraison",
+    template: "%s | Presto Berkane",
   },
   description:
-    "Commandez chez Presto Pizza à Berkane : pizzas au feu de bois, tacos et burgers généreux. Sur place, à emporter ou en livraison. Menu et prix en ligne.",
+    "Commandez chez Presto à Berkane : pizzas au feu de bois, tacos et burgers généreux. Sur place, à emporter ou en livraison. Menu et prix en ligne.",
   keywords: [
     "Presto Restaurant",
     "Presto Berkane",
@@ -49,9 +49,9 @@ export const metadata: Metadata = {
     "Livraison pizza Berkane",
     "Pizza au feu de bois Berkane",
   ],
-  authors: [{ name: "Presto Pizza Berkane", url: SITE_URL }],
-  creator: "Presto Pizza Berkane",
-  publisher: "Presto Pizza Berkane",
+  authors: [{ name: "Presto Berkane", url: SITE_URL }],
+  creator: "Presto Berkane",
+  publisher: "Presto Berkane",
   category: "restaurant",
   formatDetection: {
     telephone: true,
@@ -61,17 +61,17 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Presto Pizza Berkane | Le Goût Authentique",
+    title: "Presto Berkane | Le Goût Authentique",
     description:
       "Pizzas au feu de bois, tacos et burgers à Berkane. Découvrez le menu et commandez sur place, à emporter ou en livraison.",
     type: "website",
     locale: "fr_FR",
-    siteName: "Presto Pizza Berkane",
+    siteName: "Presto Berkane",
     url: "/",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Presto Pizza Berkane | Le Goût Authentique",
+    title: "Presto Berkane | Le Goût Authentique",
     description:
       "Pizzas au feu de bois, tacos et burgers à Berkane. Menu, prix et commande en ligne.",
   },

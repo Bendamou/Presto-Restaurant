@@ -34,7 +34,7 @@ function MenuCard({
           {/* IMAGE BLINDÉE */}
           <Image
             src={getDishImageUrl(item.image_url)}
-            alt={`${item.title} chez Presto Pizza Berkane`}
+            alt={`${item.title} chez Presto Berkane`}
             fill
             unoptimized
             className="p-[2px] rounded-[40%] object-cover ring-2 ring-amber-500/30 transition-transform duration-500 group-hover:rotate-6 bg-[#0c0a09]"
@@ -166,7 +166,7 @@ export function MenuSection({ categories, items, onAdd }: MenuSectionProps) {
           NOTRE <span className="text-amber-500">MENU</span>
         </h2>
         <p className="mt-3 max-w-xl text-base font-medium text-stone-400">
-          Découvrez le menu de Presto Pizza Berkane : pizzas au feu de bois,
+          Découvrez le menu de Presto Berkane : pizzas au feu de bois,
           tacos et burgers. Choisissez une catégorie et votre taille pour
           afficher le prix en dirhams.
         </p>

@@ -12,7 +12,7 @@ export function SiteFooter() {
       className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#17130f_0%,#15110d_24%,#110e0b_48%,#0c0a08_72%,#050505_100%)]"
     >
       <h2 id="contact-heading" className="sr-only">
-        Presto Pizza Berkane : contact, horaires et localisation
+        Presto Berkane : contact, horaires et localisation
       </h2>
       {/* Halo d'ambiance, placé dans la partie sombre du dégradé. */}
       <div
@@ -92,7 +92,7 @@ export function SiteFooter() {
                 href={SOCIAL_LINKS.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Contacter Presto Pizza Berkane sur WhatsApp"
+                aria-label="Contacter Presto Berkane sur WhatsApp"
                 className="group grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-black/10 text-[#25d366] transition-all duration-300 hover:border-[#25d366] hover:bg-[#25d366] hover:text-[#052e16] hover:shadow-lg hover:shadow-[#25d366]/25 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25d366]"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 transition-transform duration-300 group-hover:scale-110" aria-hidden="true">
@@ -104,7 +104,7 @@ export function SiteFooter() {
                 href={SOCIAL_LINKS.tripadvisor}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Consulter Presto Pizza Berkane sur TripAdvisor"
+                aria-label="Consulter Presto Berkane sur TripAdvisor"
                 className="group grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-black/10 text-[#34e0a1] transition-all duration-300 hover:border-amber-500/60 hover:bg-amber-500 hover:text-black hover:shadow-lg hover:shadow-amber-500/30 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 transition-transform duration-300 group-hover:scale-110" aria-hidden="true">
@@ -120,7 +120,7 @@ export function SiteFooter() {
                 href={SOCIAL_LINKS.restaurantGuru}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Consulter Presto Pizza Berkane sur Restaurant Guru"
+                aria-label="Consulter Presto Berkane sur Restaurant Guru"
                 className="group grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-black/10 text-stone-300 transition-all duration-300 hover:border-amber-500/60 hover:bg-amber-500 hover:text-black hover:shadow-lg hover:shadow-amber-500/30 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" className="h-6 w-6 transition-transform duration-300 group-hover:scale-110" aria-hidden="true">

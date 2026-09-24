@@ -137,7 +137,7 @@ export function Hero() {
       <div className="absolute inset-0 z-0 h-full w-full bg-[#0c0a09]">
         <Image
           src="/images/hero-poster.webp"
-          alt="Pizza au feu de bois chez Presto Pizza à Berkane"
+          alt="Pizza au feu de bois chez Presto à Berkane"
           fill
           loading="eager"
           sizes="100vw"
@@ -182,7 +182,7 @@ export function Hero() {
 
             {/* Couleur texte : white au lieu de zinc-100 */}
             <h1 className="font-display text-4xl font-extrabold leading-[0.92] text-white sm:text-5xl md:text-6xl lg:text-[4.8rem]">
-              <span className="sr-only">Presto Pizza Berkane — </span>
+              <span className="sr-only">Presto Berkane — </span>
               Le Goût{" "}
               <span className="bg-gradient-to-r from-amber-500 via-amber-300 to-amber-500 bg-clip-text text-transparent">
                 Authentique

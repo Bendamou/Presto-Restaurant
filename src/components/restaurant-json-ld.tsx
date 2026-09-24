@@ -14,7 +14,7 @@ const restaurantJsonLd = {
   "@context": "https://schema.org",
   "@type": "Restaurant",
   "@id": `${SITE_URL}/#restaurant`,
-  name: "Presto Pizza Berkane",
+  name: "Presto Berkane",
   alternateName: "Presto",
   url: SITE_URL,
   logo: `${SITE_URL}/logo.webp`,

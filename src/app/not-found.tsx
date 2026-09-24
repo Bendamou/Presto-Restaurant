@@ -5,7 +5,7 @@ import { ArrowLeft, UtensilsCrossed } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Page introuvable",
-  description: "Cette page n’existe pas. Retrouvez le menu de Presto Pizza à Berkane.",
+  description: "Cette page n’existe pas. Retrouvez le menu de Presto à Berkane.",
 };
 
 export default function NotFound() {
@@ -19,12 +19,12 @@ export default function NotFound() {
       <div className="relative z-10 flex max-w-xl flex-col items-center">
         <Link
           href="/"
-          aria-label="Retour à l’accueil de Presto Pizza"
+          aria-label="Retour à l’accueil de Presto"
           className="relative mb-7 h-24 w-24 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
         >
           <Image
             src="/logo.webp"
-            alt="Logo Presto Pizza Berkane"
+            alt="Logo Presto Berkane"
             fill
             sizes="96px"
             priority
